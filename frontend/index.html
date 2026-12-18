@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Website demo bán hàng có AI hỗ trợ đọc comment và tạo đơn nháp." />
+  <title>LiveCart — AI Commerce Assistant</title>
+  <style>
+    :root{--ink:#17251f;--muted:#66756d;--line:#dce6df;--paper:#f5f8f5;--green:#176b4a;--green2:#e4f3e9;--orange:#ef9c50;--white:#fff;--red:#a43535;--shadow:0 12px 32px rgba(18,47,33,.08)}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}
+    button,input,textarea,select{font:inherit} button{cursor:pointer} .wrap{max-width:1200px;margin:auto;padding:0 24px}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;gap:10px;align-items:center;font-weight:850;font-size:21px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:20px}.nav-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:13px}.pill{border-radius:999px;background:var(--green2);color:var(--green);padding:6px 11px;font-size:12px;font-weight:750}
+    .hero{padding:42px 0 30px;display:grid;grid-template-columns:1.4fr .8fr;gap:26px;align-items:stretch}.hero-main{background:#153f30;color:#fff;border-radius:24px;padding:35px;position:relative;overflow:hidden}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800;color:#bfe8d0}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-1.5px;max-width:650px;margin:14px 0}.hero p{color:#d7e7dd;max-width:610px;margin:0 0 24px}.hero-stat{display:flex;gap:10px;flex-wrap:wrap}.stat{border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:9px 12px;font-size:12px}.hero-art{background:#e8f0e6;border-radius:24px;padding:23px;display:flex;flex-direction:column;justify-content:space-between;min-height:230px}.hero-art .bubble{background:white;border-radius:14px;padding:13px 15px;max-width:90%;box-shadow:var(--shadow);font-size:13px}.hero-art .bubble.ai{align-self:flex-end;background:var(--green);color:white}.mini-label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:22px 0 18px}.section-head h2{margin:0;font-size:26px;letter-spacing:-.7px}.section-head p{color:var(--muted);margin:4px 0 0;font-size:13px}.filter{border:1px solid var(--line);border-radius:11px;background:white;padding:9px 12px;color:var(--ink)}
+    .main-grid{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:22px;align-items:start;padding-bottom:38px}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .18s,box-shadow .18s}.product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.product-visual{height:136px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#e6f0e9,#f8f4e9);font-size:48px}.product:nth-child(3n+2) .product-visual{background:linear-gradient(135deg,#e9ecf4,#f8f1e8)}.product:nth-child(3n) .product-visual{background:linear-gradient(135deg,#f7e8dc,#f3f4e8)}.category-chip{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.85);border-radius:999px;padding:4px 8px;color:#40564a;font-size:10px;font-weight:800}.stock{position:absolute;right:10px;top:10px;font-size:10px;background:#fff;padding:4px 7px;border-radius:999px;color:var(--green);font-weight:750}.stock.out{color:var(--red)}.product-content{padding:14px}.sku{font-size:10px;color:var(--muted);letter-spacing:.5px}.product h3{font-size:15px;margin:4px 0 5px}.variant{font-size:12px;color:var(--muted);min-height:19px}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:6px}.price{font-weight:850;font-size:15px}.add{width:34px;height:34px;border:0;border-radius:11px;background:var(--green);color:white;font-size:20px;font-weight:600}.add:disabled{opacity:.35;cursor:not-allowed}
+    .panel{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}.panel-head{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h3{margin:0;font-size:16px}.panel-body{padding:17px 18px}.muted{color:var(--muted)}.small{font-size:12px}.cart-empty{text-align:center;padding:20px 0;color:var(--muted);font-size:13px}.cart-row{display:grid;grid-template-columns:1fr auto;gap:9px;padding:11px 0;border-bottom:1px solid #eef2ef}.cart-row:last-child{border-bottom:0}.cart-name{font-size:13px;font-weight:750}.cart-meta{font-size:11px;color:var(--muted)}.qty-controls{display:flex;align-items:center;gap:8px}.qty-controls button{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:7px}.cart-total{border-top:1px solid var(--line);padding-top:13px;margin-top:6px;display:flex;justify-content:space-between;font-weight:850}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:12px;font-weight:750;color:#42534a}.field input,.field textarea,.field select{width:100%;border:1px solid #d7e1da;border-radius:10px;padding:10px 11px;outline:none;background:#fcfdfc}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,107,74,.08)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--green);color:white;padding:11px 15px;border-radius:11px;font-weight:800;width:100%}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#eff6f1;color:var(--green);border:1px solid #d7e9dd}.notice{font-size:12px;border-radius:10px;padding:10px 12px;margin-top:10px;display:none;white-space:pre-wrap}.notice.show{display:block}.notice.error{background:#fff0ee;color:#9a3030}.notice.success{background:#e9f7ee;color:#1d6845}.notice.info{background:#f0f5f1;color:#3c5447}
+    .chat-title{display:flex;align-items:center;gap:9px}.ai-dot{width:9px;height:9px;background:#34a76f;border-radius:50%;box-shadow:0 0 0 4px #e2f4e8}.chat-area{max-height:245px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:12px}.chat-msg{padding:10px 12px;border-radius:12px;background:#f1f5f1;font-size:12px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere}.chat-msg.user{background:#e4f3e9;align-self:flex-end}.chat-msg.assistant{align-self:flex-start}.chat-input{width:100%;border:1px solid var(--line);border-radius:10px;min-height:84px;padding:10px 11px;resize:vertical}.chat-actions{display:flex;gap:8px;margin-top:9px}.chat-actions .btn{flex:1}.chat-actions .btn.secondary{flex:0 0 auto;width:auto}.order-list{display:flex;flex-direction:column;gap:10px}.order-entry{padding:12px;border:1px solid var(--line);border-radius:12px}.order-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800}.order-lines{font-size:11px;color:var(--muted);margin:6px 0}.order-status{font-size:10px;color:#276a49;background:#e8f5eb;border-radius:999px;padding:4px 7px;white-space:nowrap}.order-actions{display:flex;gap:6px;margin-top:10px;align-items:center}.order-btn-confirm{flex:1 1 auto;min-width:0;background:var(--green);color:#fff;border:0;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:750;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px}.order-btn-confirm:hover{background:#125539}.order-btn-confirm:disabled{opacity:.6;cursor:wait}.order-btn-edit{flex:0 0 auto;width:auto;background:#eff6f1;color:var(--green);border:1px solid #d7e9dd;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}.order-btn-edit:hover{background:#e2f0e6}.order-btn-del{flex:0 0 auto;width:auto;background:#fff0ee;color:#9a3030;border:1px solid #fecaca;border-radius:9px;padding:8px 10px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.order-btn-del:hover{background:#fee2e2}.order-success-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 11px;margin-top:9px}.order-success-text{font-size:11px;color:#166534;font-weight:750;line-height:1.4;flex:1 1 auto;min-width:0}.order-success-del{flex:0 0 auto;width:auto;background:transparent;border:0;color:#991b1b;font-size:14px;padding:2px 6px;cursor:pointer;border-radius:4px;line-height:1}.order-success-del:hover{background:rgba(153,27,27,.08)}
+    footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px}.loading{color:var(--muted);padding:20px;text-align:center}.hide{display:none!important}
+    @media(max-width:950px){.hero{grid-template-columns:1fr}.main-grid{grid-template-columns:1fr}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.side{display:grid;grid-template-columns:1fr 1fr;gap:16px}.side .panel{margin-bottom:0}.side .panel.orders{grid-column:1/-1}}
+    @media(max-width:650px){.wrap{padding:0 14px}.nav{height:62px}.nav-right .nav-note{display:none}.hero{padding-top:22px}.hero-main{padding:25px}.hero-art{min-height:205px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-visual{height:110px}.product-content{padding:11px}.product h3{font-size:14px}.price{font-size:13px}.side{display:flex;flex-direction:column}.section-head{align-items:start;flex-direction:column}.filter{width:100%}.footer-row{flex-direction:column;gap:6px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="logo">L</div><span>LiveCart<span style="color:var(--green)">.</span></span></div>
+    <div class="nav-right"><span class="nav-note">AI-assisted live commerce</span><span class="pill">DEMO MODE</span><span id="healthTag" class="small">Đang kết nối…</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">Mua sắm dễ dàng · Xử lý có kiểm soát</div>
+      <h1>Chốt đơn nhanh.<br>Không bỏ sót bình luận.</h1>
+      <p>Khám phá catalog và đặt hàng ngay trên website. Trợ lý AI có thể đọc comment tiếng Việt, nhận diện nhu cầu rồi kiểm tra dữ liệu sản phẩm trước khi đề xuất hành động.</p>
+      <div class="hero-stat"><span class="stat">✦ 10 SKU mẫu</span><span class="stat">↗ FastAPI + SQLite</span><span class="stat">✓ Draft cần xác nhận</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="mini-label">Ví dụ hội thoại</div>
+      <div class="bubble">“Chốt 2 áo xanh size M, giao về Quận 7.”</div>
+      <div class="bubble ai">Mình tìm thấy áo xanh size M. Bạn bổ sung tên người nhận, số điện thoại và địa chỉ đầy đủ để tạo đơn nhé.</div>
+      <div class="small muted">AI trích xuất thông tin · Backend kiểm tra tồn kho</div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Khám phá sản phẩm</h2><p>Giá và tồn kho được lấy từ backend/database.</p></div>
+    <select id="categoryFilter" class="filter" aria-label="Lọc nhóm sản phẩm">
+      <option value="all">Tất cả danh mục</option><option value="apparel">Thời trang</option><option value="drinkware">Ly & cốc</option><option value="grocery">Thực phẩm</option><option value="accessories">Phụ kiện</option>
+    </select>
+  </div>
+  <section class="main-grid">
+    <div>
+      <div id="productGrid" class="products"><div class="loading">Đang tải catalog…</div></div>
+      <div id="productsNotice" class="notice"></div>
+    </div>
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head"><h3>🛍️ Giỏ hàng</h3><span id="cartCount" class="pill">0 sản phẩm</span></div>
+        <div class="panel-body">
+          <div id="cartItems"><div class="cart-empty">Giỏ hàng của bạn đang trống.<br>Nhấn dấu + trên sản phẩm để thêm.</div></div>
+          <div id="cartTotal" class="cart-total hide"><span>Tạm tính</span><span id="totalValue">0 ₫</span></div>
+          <div style="height:16px"></div>
+          <div class="mini-label">Thông tin giao hàng</div>
+          <form id="checkoutForm">
+            <div class="field">
+              <label for="customerName">Tên người nhận</label>
+              <input id="customerName" required minlength="2" maxlength="120" placeholder="Nguyễn Văn A">
+            </div>
+            <div class="field">
+              <label for="customerPhone">Số điện thoại</label>
+              <input id="customerPhone" required minlength="8" maxlength="32" placeholder="0901234567">
+            </div>
+            
+            <!-- Chọn Tỉnh / Thành phố -->
+            <div class="field">
+              <label for="customerProvince">Tỉnh / Thành phố</label>
+              <select id="customerProvince" required>
+                <option value="">-- Chọn Tỉnh / Thành phố --</option>
+              </select>
+            </div>
+
+            <!-- Chọn Phường / Xã -->
+            <div class="field">
+              <label for="customerWard">Phường / Xã</label>
+              <input id="customerWard" list="wardList" required disabled placeholder="Vui lòng chọn Tỉnh / Thành phố trước..." autocomplete="off">
+              <datalist id="wardList"></datalist>
+              <small class="muted" style="font-size:11px;display:block;margin-top:4px">💡 Gõ tìm hoặc chọn Phường / Xã trong tỉnh</small>
+            </div>
+
+            <!-- Số nhà, tên đường / Thôn xóm -->
+            <div class="field">
+              <label for="customerStreet">Số nhà, tên đường / Thôn, xóm, bản</label>
+              <input id="customerStreet" required minlength="2" maxlength="200" placeholder="Ví dụ: 12 Lê Lợi (hoặc Thôn 1, Số 15 ngõ Đoàn Kết...)">
+            </div>
+
+            <button id="checkoutButton" class="btn" type="submit">Tạo đơn nháp →</button>
+          </form>
+          <div id="checkoutNotice" class="notice"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div class="chat-title"><span class="ai-dot"></span><h3>AI Order Assistant</h3></div><span id="promptVersionTag" class="pill">PROMPT v2</span></div>
+        <div class="panel-body">
+          <div id="chatArea" class="chat-area"><div class="chat-msg assistant">Xin chào! Bạn có thể hỏi giá, kiểm tra tồn kho hoặc nhập comment đặt hàng bằng tiếng Việt.</div></div>
+          <textarea id="chatInput" class="chat-input" maxlength="2000" placeholder="Ví dụ: Còn áo đen size L không shop?"></textarea>
+          <div class="chat-actions"><button id="sendChat" class="btn" type="button">Gửi bình luận ↗</button><button id="clearChat" class="btn secondary" type="button" aria-label="Xóa nội dung nhập">Xóa</button></div>
+          <div id="chatNotice" class="notice"></div>
+          <p class="small muted" style="margin:10px 0 0">Đơn nháp cần xác nhận mới trừ tồn kho. Case mơ hồ sẽ được hỏi lại/chuyển nhân viên.</p>
+        </div>
+      </section>
+      <section class="panel orders">
+        <div class="panel-head">
+          <h3>📜 Lịch sử đặt hàng</h3>
+          <button id="clearAllOrders" class="btn secondary" style="width:auto;padding:6px 9px;font-size:11px;color:#9a3030;border-color:#fecaca" type="button" title="Xóa toàn bộ đơn nháp chưa xác nhận">🗑️ Xóa đơn nháp</button>
+        </div>
+        <div class="panel-body"><div id="ordersList" class="order-list"><div class="cart-empty">Chưa có đơn hàng.</div></div></div>
+      </section>
+    </aside>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><span>LiveCart Mini Project · LLM & Prompt Engineering</span><span>Demo dùng dữ liệu mock · Không tích hợp thanh toán/vận chuyển thật</span></div></footer>
+<script>
+  const state = { products: [], cart: new Map(), csrf: null, busy: false };
+  const $ = (id) => document.getElementById(id);
+  const money = (value) => new Intl.NumberFormat('vi-VN', {style:'currency', currency:'VND', maximumFractionDigits:0}).format(value || 0);
+  const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const icons = { apparel: '👕', drinkware: '☕', grocery: '🌿', accessories: '👜' };
+  const categories = { apparel: 'Thời trang', drinkware: 'Ly & cốc', grocery: 'Thực phẩm', accessories: 'Phụ kiện' };
+
+  async function api(path, options={}) {
+    const headers = {'Content-Type':'application/json', ...(options.headers || {})};
+    if (options.method && !['GET','HEAD'].includes(options.method.toUpperCase()) && state.csrf) headers['X-CSRF-Token'] = state.csrf;
+    const response = await fetch(path, {...options, headers, credentials:'same-origin'});
+    let data = null;
+    try { data = await response.json(); } catch (_) { data = {}; }
+    if (!response.ok) {
+      const detail = data?.detail;
+      throw new Error(Array.isArray(detail) ? detail.map(x=>x.msg).join('\n') : (detail || `HTTP ${response.status}`));
+    }
+    return data;
+  }
+
+  function showNotice(id, message, type='info') {
+    const el = $(id); el.textContent = message; el.className = `notice show ${type}`;
+  }
+  function hideNotice(id) { $(id).className = 'notice';$(id).textContent = ''; }
+  function productVariant(p) { return [p.color, p.size].filter(Boolean).join(' · ') || categories[p.category] || p.category; }
+
+  function renderProducts() {
+    const filter = $('categoryFilter').value;
+    const products = state.products.filter(p => filter === 'all' || p.category === filter);
+    if (!products.length) { $('productGrid').innerHTML = '<div class="loading">Không có sản phẩm trong danh mục.</div>'; return; }
+    $('productGrid').innerHTML = products.map(p => `
+      <article class="product">
+        <div class="product-visual"><span>${icons[p.category] || '📦'}</span><span class="category-chip">${escapeHTML(categories[p.category] || p.category)}</span><span class="stock ${p.in_stock?'':'out'}">${p.in_stock?`Còn ${p.available_quantity}`:'Hết hàng'}</span></div>
+        <div class="product-content"><div class="sku">${escapeHTML(p.sku)}</div><h3>${escapeHTML(p.name)}</h3><div class="variant">${escapeHTML(productVariant(p))}</div>
+          <div class="product-bottom"><span class="price">${money(p.unit_price)}</span><button class="add" type="button" aria-label="Thêm ${escapeHTML(p.name)} vào giỏ" data-add="${escapeHTML(p.sku)}" ${p.in_stock?'':'disabled'}>+</button></div></div>
+      </article>`).join('');
+    document.querySelectorAll('[data-add]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.add)));
+  }
+
+  function addToCart(sku) {
+    const product = state.products.find(p => p.sku === sku); if (!product || !product.in_stock) return;
+    const current = state.cart.get(sku) || 0;
+    if (current + 1 > product.available_quantity) { showNotice('productsNotice', `Tồn kho ${sku} chỉ còn ${product.available_quantity}.`, 'error'); return; }
+    hideNotice('productsNotice'); state.cart.set(sku, current + 1); renderCart();
+  }
+
+  function changeQty(sku, delta) {
+    const product = state.products.find(p=>p.sku===sku); const next=(state.cart.get(sku)||0)+delta;
+    if (next <= 0) state.cart.delete(sku);
+    else if (delta < 0 || (product && next <= product.available_quantity)) state.cart.set(sku,next);
+    else { showNotice('checkoutNotice', `Số lượng vượt tồn kho hiện tại của ${sku}.`, 'error'); return; }
+    hideNotice('checkoutNotice');
+    renderCart();
+  }
+
+  function renderCart() {
+    const entries = [...state.cart.entries()]; const count = entries.reduce((sum,[,qty])=>sum+qty,0);
+    $('cartCount').textContent = `${count} sản phẩm`;
+    if (!entries.length) { $('cartItems').innerHTML='<div class="cart-empty">Giỏ hàng của bạn đang trống.<br>Nhấn dấu + trên sản phẩm để thêm.</div>'; $('cartTotal').classList.add('hide'); return; }
+    let total=0;
+    $('cartItems').innerHTML=entries.map(([sku,qty])=>{ const p=state.products.find(x=>x.sku===sku); const line=(p?.unit_price||0)*qty; total+=line; return `<div class="cart-row"><div><div class="cart-name">${escapeHTML(p?.name||sku)}</div><div class="cart-meta">${escapeHTML(sku)} · ${money(p?.unit_price||0)}</div></div><div style="text-align:right"><div class="qty-controls"><button type="button" data-minus="${escapeHTML(sku)}">−</button><b>${qty}</b><button type="button" data-plus="${escapeHTML(sku)}">+</button></div><div class="cart-meta" style="margin-top:5px">${money(line)}</div></div></div>`; }).join('');
+    document.querySelectorAll('[data-minus]').forEach(btn=>btn.addEventListener('click',()=>changeQty(btn.dataset.minus,-1)));
+    document.querySelectorAll('[data-plus]').forEach(btn=>btn.addEventListener('click',()=>changeQty(btn.dataset.plus,1)));
+    $('cartTotal').classList.remove('hide');$('totalValue').textContent=money(total);
+  }
+
+  async function loadProducts() {
+    try { state.products=await api('/api/products'); renderProducts(); renderCart(); }
+    catch (e) { $('productGrid').innerHTML=`<div class="loading">Không tải được catalog: ${escapeHTML(e.message)}</div>`; }
+  }
+
+  async function loadOrders() {
+    try {
+      const orders=await api('/api/orders/my');
+      if (!orders.length) { $('ordersList').innerHTML='<div class="cart-empty">Chưa có đơn hàng nào. Hãy thêm sản phẩm vào giỏ hoặc chat đặt hàng với AI.</div>'; return; }
+      $('ordersList').innerHTML=orders.map(o=>{
+        const isConfirmed = o.status === 'confirmed';
+        const isPending = o.status === 'pending_confirmation';
+        const statusBadge = isConfirmed
+          ? '<span class="order-status" style="background:#dcfce7;color:#15803d;font-weight:750">✅ Đã đặt hàng</span>'
+          : (isPending ? '<span class="order-status" style="background:#fef3c7;color:#b45309;font-weight:750">⏳ Chờ xác nhận</span>'
+                       : `<span class="order-status">${escapeHTML(o.status)}</span>`);
+
+        const actionButtons = isPending ? `
+          <div class="order-actions">
+            <button class="order-btn-confirm" type="button" data-confirm-order="${escapeHTML(o.id)}">✅ Xác nhận đặt hàng</button>
+            <button class="order-btn-edit" type="button" data-edit-order="${escapeHTML(o.id)}">Sửa AI</button>
+            <button class="order-btn-del" type="button" data-delete-order="${escapeHTML(o.id)}" title="Hủy đơn nháp này">🗑️</button>
+          </div>` : (isConfirmed ? `
+          <div class="order-success-banner">
+            <div class="order-success-text">🎉 Đặt hàng thành công<br><span style="font-size:10px;font-weight:500;color:#15803d">Shop đang chuẩn bị hàng giao đến bạn</span></div>
+          </div>` : `
+          <div class="order-actions">
+            <button class="order-btn-edit" style="flex:1" type="button" data-edit-order="${escapeHTML(o.id)}">Sửa qua AI</button>
+            <button class="order-btn-del" type="button" data-delete-order="${escapeHTML(o.id)}" title="Hủy đơn này">🗑️</button>
+          </div>`);
+
+        return `
+        <div class="order-entry" style="${isConfirmed ? 'border-left: 3px solid #16a34a;' : ''}">
+          <div class="order-top"><span>Đơn #${escapeHTML(o.id.slice(0,8))}</span>${statusBadge}</div>
+          <div class="order-lines">${o.items.map(i=>`${escapeHTML(i.product_name)} (${escapeHTML(i.sku)}) ×${i.quantity}`).join('<br>')}</div>
+          <div class="order-top"><span class="muted">${new Date(o.created_at).toLocaleString('vi-VN')}</span><span>${money(o.total_amount)}</span></div>
+          ${actionButtons}
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-confirm-order]').forEach(btn=>btn.addEventListener('click', async () => {
+        const orderId = btn.dataset.confirmOrder;
+        btn.disabled = true;
+        btn.textContent = 'Đang xác nhận...';
+        try {
+          await api(`/api/orders/${encodeURIComponent(orderId)}/confirm`, { method: 'POST' });
+          showNotice('chatNotice', `🎉 Chúc mừng! Đơn hàng #${orderId.slice(0,8)} đã được XÁC NHẬN ĐẶT HÀNG THÀNH CÔNG!`, 'success');
+          delete $('chatInput').dataset.orderId;
+          $('chatInput').placeholder = 'Ví dụ: Còn áo đen size L không shop?';
+          await Promise.all([loadOrders(), loadProducts()]);
+        } catch(e) {
+          btn.disabled = false;
+          btn.textContent = '✅ Xác nhận đặt hàng';
+          showNotice('chatNotice', `Không thể xác nhận đơn: ${e.message}`, 'error');
+        }
+      }));
+
+      document.querySelectorAll('[data-edit-order]').forEach(btn=>btn.addEventListener('click',()=>{
+        $('chatInput').dataset.orderId=btn.dataset.editOrder;
+        $('chatInput').placeholder='Nhập thay đổi cho đơn đã chọn, ví dụ: Đơn lúc nãy đổi thành 2 cái nhé.';
+        $('chatInput').focus();
+        showNotice('chatNotice',`Đã chọn đơn #${btn.dataset.editOrder.slice(0,8)}. Hãy nhập nội dung cập nhật.`, 'info');
+      }));
+      document.querySelectorAll('[data-delete-order]').forEach(btn=>btn.addEventListener('click', async () => {
+        const orderId = btn.dataset.deleteOrder;
+        btn.disabled = true;
+        try {
+          await api(`/api/orders/${encodeURIComponent(orderId)}`, { method: 'DELETE' });
+          if ($('chatInput').dataset.orderId === orderId) {
+            delete $('chatInput').dataset.orderId;
+            $('chatInput').placeholder = 'Ví dụ: Còn áo đen size L không shop?';
+          }
+          showNotice('chatNotice', `Đã hủy đơn nháp #${orderId.slice(0,8)} thành công.`, 'success');
+          await Promise.all([loadOrders(), loadProducts()]);
+        } catch(e) {
+          btn.disabled = false;
+          showNotice('chatNotice', `Không thể xóa đơn: ${e.message}`, 'error');
+        }
+      }));
+    } catch(e) { $('ordersList').innerHTML=`<div class="cart-empty">Không tải được đơn hàng: ${escapeHTML(e.message)}</div>`; }
+  }
+
+  // --- DỮ LIỆU ĐỊA CHÍNH (TỈNH -> PHƯỜNG/XÃ MỚI SAU SÁP NHẬP) ---
+  let addressDatabase = {};
+
+  async function loadProvinces() {
+    const provinceSelect = $('customerProvince');
+    try {
+      const res = await fetch('/static/vietnam_address.json');
+      if (res.ok) {
+        addressDatabase = await res.json();
+      }
+    } catch(e) {
+      console.warn('Không tải được file địa chính chi tiết:', e);
+    }
+
+    const allProvinces = [
+      "An Giang", "Bắc Ninh", "Cà Mau", "Cao Bằng", "Cần Thơ", 
+      "Đà Nẵng", "Đắk Lắk", "Điện Biên", "Đồng Nai", "Đồng Tháp", 
+      "Gia Lai", "Hà Nội", "Hà Tĩnh", "Hải Phòng", "Huế", 
+      "Hưng Yên", "Khánh Hòa", "Lai Châu", "Lâm Đồng", "Lạng Sơn", 
+      "Lào Cai", "Nghệ An", "Ninh Bình", "Phú Thọ", "Quảng Ngãi", 
+      "Quảng Ninh", "Quảng Trị", "Sơn La", "Tây Ninh", "Thái Nguyên", 
+      "Thanh Hóa", "TP. Hồ Chí Minh", "Tuyên Quang", "Vĩnh Long"
+    ];
+
+    provinceSelect.innerHTML = '<option value="">-- Chọn Tỉnh / Thành phố --</option>' + 
+      allProvinces.map(p => `<option value="${p}">${p}</option>`).join('');
+  }
+
+  $('customerProvince').addEventListener('change', function() {
+    const province = this.value;
+    const wardInput = $('customerWard');
+    const wardList = $('wardList');
+
+    wardInput.value = '';
+    wardList.innerHTML = '';
+
+    if (!province || !addressDatabase[province]) {
+      wardInput.disabled = true;
+      wardInput.placeholder = 'Vui lòng chọn Tỉnh / Thành phố trước...';
+      return;
+    }
+
+    const units = addressDatabase[province] || [];
+    wardList.innerHTML = units.map(u => `<option value="${escapeHTML(u)}">${escapeHTML(u)}</option>`).join('');
+    wardInput.disabled = false;
+    wardInput.placeholder = 'Gõ tìm hoặc chọn Phường / Xã...';
+  });
+
+  // --- XỬ LÝ SUBMIT ĐƠN HÀNG ---
+  $('checkoutForm').addEventListener('submit', async event => {
+    event.preventDefault(); hideNotice('checkoutNotice');
+    if (!state.cart.size) { showNotice('checkoutNotice','Giỏ hàng đang trống. Hãy chọn sản phẩm trước.','error'); return; }
+    
+    const street = $('customerStreet').value.trim();
+    const ward = $('customerWard').value.trim();
+    const province = $('customerProvince').value;
+    
+    const parts = [street];
+    if (ward) parts.push(ward);
+    if (province) parts.push(province);
+    const fullAddress = parts.join(', ');
+
+    const payload = {
+      items: [...state.cart.entries()].map(([sku,quantity]) => ({sku, quantity})),
+      customer_name: $('customerName').value.trim(),
+      phone: $('customerPhone').value.trim(),
+      address: fullAddress
+    };
+
+    const button = $('checkoutButton'); 
+    button.disabled = true; 
+    button.textContent = 'Đang tạo đơn…';
+    try { 
+      const order = await api('/api/orders', {method:'POST', body:JSON.stringify(payload)}); 
+      state.cart.clear(); 
+      renderCart(); 
+      showNotice('checkoutNotice', `Đã tạo đơn nháp #${order.id.slice(0,8)}. Tổng tiền ${money(order.total_amount)}. Hãy kiểm tra ở danh sách đơn nháp.`, 'success'); 
+      await Promise.all([loadOrders(), loadProducts()]); 
+    }
+    catch(e) { 
+      showNotice('checkoutNotice', e.message, 'error'); 
+    }
+    finally { 
+      button.disabled = false; 
+      button.textContent = 'Tạo đơn nháp →'; 
+    }
+  });
+
+  async function sendMessage() {
+    const message=$('chatInput').value.trim(); if(!message) { showNotice('chatNotice','Nhập bình luận trước khi gửi.','error'); return; }
+    if(state.busy) return; state.busy=true; $('sendChat').disabled=true; hideNotice('chatNotice');
+    const area=$('chatArea'); area.insertAdjacentHTML('beforeend',`<div class="chat-msg user">${escapeHTML(message)}</div>`); $('chatInput').value=''; area.scrollTop=area.scrollHeight;
+    try {
+      const body={message}; if($('chatInput').dataset.orderId) body.order_id=$('chatInput').dataset.orderId;
+      const result=await api('/api/chat/process',{method:'POST',body:JSON.stringify(body)});
+      const badge = `<span style="display:inline-block;font-size:10px;font-weight:750;background:var(--green2);color:var(--green);padding:2px 7px;border-radius:999px;margin-bottom:5px;">AI · ${escapeHTML(result.intent)}</span>`;
+      area.insertAdjacentHTML('beforeend',`<div class="chat-msg assistant">${badge}<br>${escapeHTML(result.response)}</div>`);
+      if(result.order) {
+        if(result.order.status === 'confirmed') {
+          showNotice('chatNotice', `🎉 Chúc mừng! Đơn hàng #${result.order.id.slice(0,8)} đã XÁC NHẬN ĐẶT HÀNG THÀNH CÔNG!`, 'success');
+        } else {
+          showNotice('chatNotice', `Đã cập nhật/tạo đơn nháp #${result.order.id.slice(0,8)}.`, 'success');
+        }
+      }
+      else if(result.route==='needs_information'||result.route==='ask'||result.route==='handoff') showNotice('chatNotice',result.response,'info');
+      
+      const shouldRefreshOrders = ['draft_created', 'draft_updated', 'order_confirmed'].includes(result.route) || ['confirm_order', 'cancel_draft'].includes(result.intent);
+      if (shouldRefreshOrders) {
+        delete $('chatInput').dataset.orderId;
+        $('chatInput').placeholder = 'Ví dụ: Còn áo đen size L không shop?';
+        if (result.route === 'order_confirmed') {
+          await Promise.all([loadOrders(), loadProducts()]);
+        } else {
+          await loadOrders();
+        }
+      }
+      area.scrollTop=area.scrollHeight;
+    } catch(e) { area.insertAdjacentHTML('beforeend',`<div class="chat-msg assistant">Không xử lý được: ${escapeHTML(e.message)}</div>`); showNotice('chatNotice',e.message, 'error'); }
+    finally {state.busy=false;$('sendChat').disabled=false;}
+  }
+
+  $('sendChat').addEventListener('click',sendMessage);
+  $('chatInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+  $('clearChat').addEventListener('click',()=>{
+    $('chatInput').value='';
+    delete $('chatInput').dataset.orderId;
+    $('chatInput').placeholder = 'Ví dụ: Còn áo đen size L không shop?';
+    hideNotice('chatNotice');
+  });
+  $('categoryFilter').addEventListener('change',renderProducts);
+  $('clearAllOrders').addEventListener('click', async () => {
+    if (!confirm('Bạn có chắc muốn xóa toàn bộ đơn nháp chưa xác nhận không? (Các đơn đã xác nhận sẽ được giữ nguyên)')) return;
+    try {
+      const res = await api('/api/orders/clear', { method: 'POST' });
+      delete $('chatInput').dataset.orderId;
+      $('chatInput').placeholder = 'Ví dụ: Còn áo đen size L không shop?';
+      showNotice('chatNotice', `Đã xóa ${res.count} đơn nháp thành công.`, 'success');
+      await Promise.all([loadOrders(), loadProducts()]);
+    } catch(e) {
+      showNotice('chatNotice', `Không thể xóa: ${e.message}`, 'error');
+    }
+  });
+
+  async function init(){
+    try { 
+      const session=await api('/api/session'); state.csrf=session.csrf_token; 
+      const health=await api('/api/health');
+      $('healthTag').textContent=health.llm_mode==='mock'?'AI mock':'LLM API';
+      $('healthTag').style.color='var(--green)';
+      if (health.prompt_version) $('promptVersionTag').textContent = health.prompt_version; 
+    }
+    catch(e){$('healthTag').textContent='API chưa sẵn sàng';$('healthTag').style.color='var(--red)';}
+    
+    await Promise.all([loadProducts(), loadOrders(), loadProvinces()]);
+  }
+  init();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"sku":"TSHIRT-BLU-M","name":"Áo thun basic","aliases":["áo xanh","áo thun xanh","áo basic xanh","áo xanh size M","áo thun","áo thun basic"],"category":"apparel","color":"xanh","size":"M","unit_price":199000,"currency":"VND","available_quantity":12},
+  {"sku":"TSHIRT-BLU-L","name":"Áo thun basic","aliases":["áo xanh","áo thun xanh","áo basic xanh","áo xanh size L","áo thun","áo thun basic"],"category":"apparel","color":"xanh","size":"L","unit_price":199000,"currency":"VND","available_quantity":5},
+  {"sku":"TSHIRT-BLK-M","name":"Áo thun basic","aliases":["áo đen","áo thun đen","áo basic đen","áo đen size M","áo thun","áo thun basic"],"category":"apparel","color":"đen","size":"M","unit_price":199000,"currency":"VND","available_quantity":0},
+  {"sku":"TSHIRT-BLK-L","name":"Áo thun basic","aliases":["áo đen","áo thun đen","áo basic đen","áo đen size L","áo thun","áo thun basic"],"category":"apparel","color":"đen","size":"L","unit_price":199000,"currency":"VND","available_quantity":8},
+  {"sku":"TSHIRT-WHT-M","name":"Áo thun basic","aliases":["áo trắng","áo thun trắng","áo basic trắng","áo trắng size M","áo thun","áo thun basic"],"category":"apparel","color":"trắng","size":"M","unit_price":199000,"currency":"VND","available_quantity":7},
+  {"sku":"MUG-WHT-350","name":"Ly sứ 350ml","aliases":["ly trắng","cốc trắng","ly sứ trắng","cốc sứ trắng","ly sứ","cốc sứ","ly sứ 350ml","cốc sứ 350ml"],"category":"drinkware","color":"trắng","size":"350ml","unit_price":89000,"currency":"VND","available_quantity":20},
+  {"sku":"MUG-BLK-350","name":"Ly sứ 350ml","aliases":["ly đen","cốc đen","ly sứ đen","cốc sứ đen","ly sứ","cốc sứ","ly sứ 350ml","cốc sứ 350ml"],"category":"drinkware","color":"đen","size":"350ml","unit_price":89000,"currency":"VND","available_quantity":4},
+  {"sku":"COFFEE-500G","name":"Cà phê rang xay 500g","aliases":["cà phê","cà phê 500g","cafe 500g","cà phê rang xay"],"category":"grocery","color":null,"size":"500g","unit_price":165000,"currency":"VND","available_quantity":14},
+  {"sku":"TEA-250G","name":"Trà xanh 250g","aliases":["trà xanh","trà 250g","trà xanh 250g"],"category":"grocery","color":null,"size":"250g","unit_price":120000,"currency":"VND","available_quantity":9},
+  {"sku":"BAG-BLK","name":"Túi tote basic","aliases":["túi đen","túi tote","túi tote đen","túi vải"],"category":"accessories","color":"đen","size":null,"unit_price":79000,"currency":"VND","available_quantity":11}
+]

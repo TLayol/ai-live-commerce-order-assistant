@@ -1,0 +1,3 @@
+﻿prompt_version,few_shot_count,system_prompt_chars,llm_cases_measured,mean_full_prompt_chars,min_full_prompt_chars,max_full_prompt_chars,mean_approx_tokens,escapes_customer_xml,escapes_catalog_xml,forbids_raw_pii_in_evidence
+order-extraction-v1,0,936,15,4338.3,4318,4414,1084.3,False,False,False
+order-extraction-v2,3,2982,15,6418.3,6398,6494,1604.3,True,True,True
